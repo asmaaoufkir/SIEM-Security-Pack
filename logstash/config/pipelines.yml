@@ -1,0 +1,26 @@
+# Multi-pipeline configuration
+# Each pipeline isolated for failure containment.
+
+- pipeline.id: ingestion
+  path.config: "/usr/share/logstash/pipeline/00-input.conf"
+  pipeline.workers: 2
+
+- pipeline.id: auth-ssh
+  path.config: "/usr/share/logstash/pipeline/10-auth-ssh.conf"
+  pipeline.workers: 1
+
+- pipeline.id: nginx-access
+  path.config: "/usr/share/logstash/pipeline/20-nginx-access.conf"
+  pipeline.workers: 1
+
+- pipeline.id: windows-events
+  path.config: "/usr/share/logstash/pipeline/30-windows-events.conf"
+  pipeline.workers: 1
+
+- pipeline.id: paloalto-traffic
+  path.config: "/usr/share/logstash/pipeline/40-paloalto.conf"
+  pipeline.workers: 1
+
+- pipeline.id: output-elasticsearch
+  path.config: "/usr/share/logstash/pipeline/99-output.conf"
+  pipeline.workers: 2

@@ -1,0 +1,19 @@
+# Logstash node settings
+node.name: siem-logstash
+http.host: 0.0.0.0
+http.port: 9600
+
+# Persistent queues for durability under load
+queue.type: persisted
+queue.max_bytes: 1gb
+
+# Pipeline tuning
+pipeline.workers: 2
+pipeline.batch.size: 250
+pipeline.batch.delay: 50
+
+# Monitoring (X-Pack)
+xpack.monitoring.enabled: false
+
+# Log level
+log.level: info

@@ -1,2 +1,42 @@
 .claude/
-Docs/
+docs/*.docx
+
+# Secrets
+.env
+*.env.local
+
+# TLS certificates (regenerated per install)
+certs/
+*.pem
+*.key
+*.crt
+*.p12
+
+# Elastic data volumes
+esdata/
+kibanadata/
+logstashdata/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Generator runtime state
+generator/data/state.json
+generator/data/*.csv
+
+# Downloaded datasets
+samples/raw/
