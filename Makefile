@@ -38,7 +38,7 @@ logs:
 	$(COMPOSE) logs -f --tail=100
 
 ps:
-	$(COMPOSE) ps
+	$(COMPOSE) ps --format "{{.Names}}\t{{.Status}}"
 
 health:
 	@bash scripts/health-check.sh

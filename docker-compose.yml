@@ -173,6 +173,9 @@ services:
   logstash:
     image: docker.elastic.co/logstash/logstash:${STACK_VERSION}
     container_name: siem-logstash
+    user: root
+    command: >
+      bash -c "chmod -R 755 /usr/share/logstash/certs && /usr/share/logstash/bin/logstash"
     depends_on:
       es01:
         condition: service_healthy
